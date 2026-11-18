@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: openclassrooms
+    description: "Données internes OpenClassrooms pour l'analyse du profil des étudiants."
+    database: OPENCLASSROOMS_P8
+    schema: RAW
+
+    tables:
+      - name: students_raw
+        description: "Table brute issue de l'import du fichier CSV, conservée sans transformation." 
