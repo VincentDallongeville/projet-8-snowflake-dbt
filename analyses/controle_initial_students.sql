@@ -83,14 +83,6 @@ FROM {{ source('openclassrooms', 'students_raw') }}
 
 -- CONTRÔLE 6 : COLONNES QUI VARIENT POUR UN MÊME ÉTUDIANT
 -- Compte les identifiants répétés présentant plusieurs valeurs
--- renseignées pour chaque colonne contrôlée.
---
--- Un même identifiant peut être compté pour plusieurs colonnes :
--- les résultats ne doivent donc pas être additionnés.
--- COUNT(DISTINCT colonne) ignore les NULL.
-
--- CONTRÔLE 6 : COLONNES QUI VARIENT POUR UN MÊME ÉTUDIANT
--- Compte les identifiants répétés présentant plusieurs valeurs
 -- pour chaque colonne contrôlée.
 --
 -- Une valeur renseignée et un NULL sont considérés comme différents.
@@ -179,6 +171,25 @@ SELECT
     ) AS nb_cles_en_plus
 FROM {{ source('openclassrooms', 'students_raw') }}
 
+-- Décision de granularité :
+-- La table de travail conservera une ligne par combinaison de
+-- USER_ID, PATH_CATEGORY_NAME et YEAR_PATH_STARTED.
+--
+-- Cette combinaison représente un début de parcours observé.
+-- Un même étudiant peut donc apparaître plusieurs fois s'il a
+-- commencé plusieurs parcours, y compris dans une même année.
+--
+-- Cas particulier :
+-- Deux parcours de même catégorie débutés la même année peuvent
+-- produire deux lignes identiques avec les colonnes disponibles.
+-- Ces lignes ne peuvent pas être distinguées et doivent être
+-- conservées, car elles peuvent correspondre à deux parcours distincts.
+--
+-- Limite :
+-- Cette règle repose sur les données actuellement disponibles.
+-- Si d'autres catégories sont ajoutées à la source, un même étudiant
+-- pourra également apparaître plusieurs fois la même année avec des
+-- catégories de parcours différentes.
 
 
 -- CONTRÔLE 8 : PÉRIMÈTRE DES CATÉGORIES DE PARCOURS
@@ -273,3 +284,21 @@ FROM {{ source('openclassrooms', 'students_raw') }}
 -- Mesurer la fréquence des genres non disponibles par année.
 -- Expliciter le dénominateur des proportions calculées.
 -- Faire préciser le processus de collecte si possible.
+
+
+-- CONTRÔLE 11 : GENRE NON RENSEIGNÉ PAR ANNÉE
+-- Mesure le nombre et la part de lignes dont GENDER est NULL,
+-- pour chaque année de début de parcours.
+--
+-- Les NULL de GENDER sont conservés sans remplacement.
+
+SELECT
+    YEAR_PATH_STARTED AS annee_debut_parcours,
+    COUNT(*) AS nb_lignes,
+    COUNT(GENDER) AS nb_genre_renseigne,
+    COUNT(*) - COUNT(GENDER) AS nb_genre_non_renseigne,
+    ROUND(
+        (COUNT(*) - COUNT(GENDER)) / NULLIF(COUNT(*), 0) * 100, 2) AS part_genre_non_renseigne
+FROM {{ source('openclassrooms', 'students_raw') }}
+GROUP BY YEAR_PATH_STARTED
+ORDER BY YEAR_PATH_STARTED
