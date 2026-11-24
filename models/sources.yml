@@ -28,3 +28,36 @@ sources:
 
           - name: YEAR_PATH_STARTED
             description: "Année de début du parcours."
+
+  - name: insee
+    description: >
+      Estimations de population de l'INSEE au 1er janvier,
+      par région, sexe et classe d'âge quinquennale.
+      Les années 2022 à 2025 sont extraites du classeur source
+      avec R, puis importées dans Snowflake sous la forme d'un CSV unique.
+    database: OPENCLASSROOMS_P8
+    schema: RAW
+
+    tables:
+      - name: insee_population_raw
+        description: >
+          Table issue de l'extraction technique des onglets 2022 à 2025.
+          Les territoires, les sexes, les classes d'âge et les totaux
+          sont conservés sans filtrage métier.
+          Le classeur XLSX original est conservé sans modification.
+
+        columns:
+          - name: ANNEE
+            description: "Année de référence de la population, mesurée au 1er janvier."
+
+          - name: TERRITOIRE
+            description: "Libellé du territoire ou du regroupement territorial présent dans le fichier source."
+
+          - name: SEXE
+            description: "Bloc du fichier source : Ensemble, Hommes ou Femmes."
+
+          - name: CLASSE_AGE
+            description: "Classe d'âge quinquennale, 95 ans et plus, ou Total tous âges."
+
+          - name: POPULATION
+            description: "Effectif de population correspondant à l'année, au territoire, au sexe et à la classe d'âge."
