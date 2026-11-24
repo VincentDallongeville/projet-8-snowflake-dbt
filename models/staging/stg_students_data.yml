@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: stg_students_data
+    description: >
+      Modèle de staging construit à partir de la source OPC students_raw.
+      Il conserve les lignes correspondant à la catégorie Data et documente
+      les caractéristiques déclarées des étudiants ainsi que l'année de début
+      de leur parcours.
+
+      Une ligne correspond à un début de parcours déclaré dans la source.
+      Un même étudiant peut apparaître plusieurs fois s'il a commencé
+      plusieurs parcours, y compris potentiellement plusieurs parcours de
+      même catégorie au cours d'une même année.
+
+      Le triplet USER_ID, PATH_CATEGORY_NAME et YEAR_PATH_STARTED distingue
+      les lignes du jeu de données actuel. Cette unicité est constatée dans
+      les données disponibles, mais ne constitue pas une règle métier
+      garantie : un test de surveillance distinct signale toute répétition
+      future.
+
+      Les valeurs manquantes de GENDER sont conservées sans remplacement.
+      
+    columns:
+      - name: id_ligne_technique
+        description: >
+          Numéro séquentiel attribué à chaque ligne du résultat du modèle.
+          Il sert de repère technique pour le contrôle et le suivi des lignes.
+          Il est recalculé lors de chaque reconstruction du modèle et ne
+          constitue donc pas un identifiant métier durable.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: USER_ID
+        description: >
+          Identifiant de l'étudiant fourni par OPC. Un même identifiant peut
+          apparaître dans plusieurs lignes lorsqu'un étudiant a commencé
+          plusieurs parcours.
+        data_tests:
+          - not_null
+
+      - name: PATH_CATEGORY_NAME
+        description: >
+          Catégorie de parcours déclarée dans la source. Le modèle conserve
+          uniquement les lignes de la catégorie Data.
+        data_tests:
+          - not_null
+
+      - name: AGE_GROUP
+        description: >
+          Tranche d'âge déclarée de l'étudiant dans la source OPC lors de son inscription.
+        data_tests:
+          - not_null
+
+      - name: GENDER
+        description: >
+          Genre déclaré de l'étudiant dans la source OPC. La colonne peut
+          contenir des valeurs non renseignées. Ces valeurs sont conservées
+          afin de ne pas supprimer d'information et de pouvoir mesurer les
+          absences de renseignement.
+        # Aucun test not_null : les NULL sont une information à conserver
+        # et à mesurer, pas une anomalie à éliminer.
+
+      - name: REGION
+        description: >
+          Région déclarée de l'étudiant dans la source OPC. Cette information
+          sert notamment aux comparaisons avec les données de population de
+          l'INSEE.
+        data_tests:
+          - not_null
+
+      - name: YEAR_PATH_STARTED
+        description: >
+          Année de début du parcours déclarée dans la source OPC. Elle permet
+          de suivre l'évolution des profils au cours du temps.
+        data_tests:
+          - not_null
