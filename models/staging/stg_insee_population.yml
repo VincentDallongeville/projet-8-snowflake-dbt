@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: stg_insee_population
+    description: >
+      Modèle de staging construit à partir de la source INSEE.
+      Il standardise les données de population par année, territoire,
+      sexe et classe d'âge, et prépare la correspondance des tranches
+      d'âge avec OPC. Il conserve l'ensemble du périmètre de la source,
+      sans appliquer les filtres propres à la comparaison avec OPC.
+
+    columns:
+      - name: ANNEE
+        description: >
+          Année de référence des estimations de population INSEE.
+        data_tests:
+          - not_null
+
+      - name: TERRITOIRE
+        description: >
+          Territoire géographique de la source INSEE : régions
+          métropolitaines, Corse, DOM et totaux géographiques.
+        data_tests:
+          - not_null
+
+      - name: SEXE
+        description: >
+          Modalité de sexe de la population : Ensemble, Hommes ou Femmes.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Ensemble', 'Hommes', 'Femmes']
+
+      - name: CLASSE_AGE
+        description: >
+          Tranche d'âge quinquennale de la population dans la source
+          INSEE au 1er janvier de l'année de référence.
+        data_tests:
+          - not_null
+
+      - name: POPULATION
+        description: >
+          Effectif de population estimé par l'INSEE.
+        data_tests:
+          - not_null
+
+      - name: classe_age_opc
+        description: >
+          Classe d'âge harmonisée pour la comparaison avec OPC.
+          Les classes de moins de 20 ans sont regroupées sous
+          "Non comparable OPC" et les classes de 60 ans et plus
+          sous "60 ans ou plus".
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Non comparable OPC', 'Total', '20 à 24 ans', '25 à 29 ans', '30 à 34 ans', '35 à 39 ans', '40 à 44 ans', '45 à 49 ans', '50 à 54 ans', '55 à 59 ans', '60 ans ou plus']
+
+      - name: est_comparable_opc
+        description: >
+          Indique si la classe d'âge peut être comparée avec OPC :
+          TRUE pour les classes de 20 ans et plus, FALSE pour les
+          classes de moins de 20 ans et pour Total.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true, false]
