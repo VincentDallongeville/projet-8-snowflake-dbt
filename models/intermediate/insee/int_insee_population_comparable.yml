@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: int_insee_population_comparable
+    description: >
+      Population INSEE issue du modèle stg_insee_population.
+      Les régions sont selectionnées (france métropolitaine hors Corse)
+      et les catégories d'ages sont filtrées.
+      Les classes quinquennales de 20 à 59 ans sont conservées.
+      Les classes à partir de 60 ans sont regroupées sous le
+      libellé "60 ans ou plus", en additionnant leurs populations.
+      Les trois modalités de sexe sont conservées :
+      Ensemble, Hommes et Femmes.
+      Le grain est une ligne par année, territoire, sexe
+      et classe d'âge harmonisée.
+      Les totaux territoriaux de la source et la classe d'âge
+      "Total" sont exclus.
+
+    columns:
+      - name: ANNEE
+        description: >
+          Année de référence de la population INSEE.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2022, 2023, 2024, 2025]
+                quote: false
+
+      - name: TERRITOIRE
+        description: >
+          Région métropolitaine hors Corse retenue dans le
+          périmètre de comparaison avec OPC.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "Auvergne-Rhône-Alpes"
+                  - "Bourgogne-Franche-Comté"
+                  - "Bretagne"
+                  - "Centre-Val-de-Loire"
+                  - "Grand Est"
+                  - "Hauts-de-France"
+                  - "Normandie"
+                  - "Nouvelle-Aquitaine"
+                  - "Occitanie"
+                  - "Pays de la Loire"
+                  - "Provence-Alpes-Côte d'Azur"
+                  - "Île-de-France"
+
+      - name: SEXE
+        description: >
+          Modalité de sexe issue de la source INSEE :
+          Ensemble, Hommes ou Femmes.
+          La modalité Ensemble constitue un total et ne doit
+          pas être additionnée aux modalités Hommes et Femmes.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "Ensemble"
+                  - "Hommes"
+                  - "Femmes"
+
+      - name: classe_age_opc
+        description: >
+          Classe d'âge harmonisée pour la comparaison avec OPC.
+          Les huit classes quinquennales de 20 à 59 ans sont
+          conservées. Les huit classes INSEE à partir de 60 ans
+          sont regroupées en une seule classe "60 ans ou plus".
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "20 à 24 ans"
+                  - "25 à 29 ans"
+                  - "30 à 34 ans"
+                  - "35 à 39 ans"
+                  - "40 à 44 ans"
+                  - "45 à 49 ans"
+                  - "50 à 54 ans"
+                  - "55 à 59 ans"
+                  - "60 ans ou plus"
+
+      - name: POPULATION
+        description: >
+          Effectif de population obtenu par somme des populations
+          INSEE pour une même année, un même territoire, une même
+          modalité de sexe et une même classe d'âge harmonisée.
+          Pour la classe "60 ans ou plus", on additionne
+          les populations des huit classes d'âge INSEE d'origine.
+        data_tests:
+          - not_null

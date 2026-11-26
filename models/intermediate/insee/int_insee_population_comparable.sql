@@ -2,7 +2,7 @@ SELECT
     ANNEE,
     TERRITOIRE,
     SEXE,
-    classe_age_opc,
+    classe_age_opc AS CLASSE_AGE_OPC,
     SUM(POPULATION) AS POPULATION
 FROM {{ ref('stg_insee_population') }}
 WHERE TERRITOIRE IN ('Auvergne-Rhône-Alpes',
@@ -23,5 +23,9 @@ GROUP BY
     ANNEE,
     TERRITOIRE,
     SEXE,
-    classe_age_opc
-ORDER BY ANNEE, TERRITOIRE, SEXE, classe_age_opc
+    CLASSE_AGE_OPC
+ORDER BY 
+    ANNEE,
+    TERRITOIRE, 
+    SEXE, 
+    CLASSE_AGE_OPC
