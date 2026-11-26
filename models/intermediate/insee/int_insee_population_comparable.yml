@@ -64,7 +64,7 @@ models:
                   - "Hommes"
                   - "Femmes"
 
-      - name: classe_age_opc
+      - name: CLASSE_AGE_OPC
         description: >
           Classe d'âge harmonisée pour la comparaison avec OPC.
           Les huit classes quinquennales de 20 à 59 ans sont
