@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: int_opc_population_comparable
+    description: >
+      Effectifs OPC agrégés au grain année, territoire, sexe
+      et classe d'âge harmonisée.
+      Le modèle part du staging OPC et conserve uniquement les
+      étudiants dont le genre est renseigné.
+      Les genres sont harmonisés en Hommes et Femmes.
+      Les classes d'âge sont harmonisées au format utilisé par
+      le modèle INSEE comparable.
+      Les effectifs correspondent au nombre de débuts de parcours
+      Data, et non au nombre d'étudiants.
+
+    columns:
+      - name: ANNEE
+        description: >
+          Année de début du parcours déclarée dans la source OPC.
+        data_tests:
+          - not_null
+        
+      - name: TERRITOIRE
+        description: >
+          Région déclarée de l'étudiant dans la source OPC.
+        data_tests:
+          - not_null
+      
+      - name: SEXE
+        description: >
+          Genre déclaré de l'étudiant dans la source OPC. Les valeurs non
+          renseignées sont exclues du modèle.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "Hommes"
+                  - "Femmes"
+          
+      - name: CLASSE_AGE_OPC
+        description: >
+          Tranche d'âge déclarée de l'étudiant dans la source OPC lors de
+          son inscription.
+          Les libellés sont alignés sur ceux du modèle INSEE comparable.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "20 à 24 ans"
+                  - "25 à 29 ans"
+                  - "30 à 34 ans"
+                  - "35 à 39 ans"
+                  - "40 à 44 ans"
+                  - "45 à 49 ans"
+                  - "50 à 54 ans"
+                  - "55 à 59 ans"
+                  - "60 ans ou plus"
+          
+      - name: EFFECTIF_OPC
+        description: >
+          Nombre de débuts de parcours Data agrégés pour une même année, 
+          une même région, une même modalité de sexe et une même classe d'âge harmonisée.
+          Les étudiants dont le genre n'est pas renseigné ne sont
+          pas inclus dans cet effectif.
+        data_tests:
+          - not_null
+          

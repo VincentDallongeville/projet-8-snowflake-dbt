@@ -20,7 +20,7 @@ models:
       future.
 
       Les valeurs manquantes de GENDER sont conservées sans remplacement.
-      
+
     columns:
       - name: id_ligne_technique
         description: >
@@ -49,7 +49,8 @@ models:
 
       - name: AGE_GROUP
         description: >
-          Tranche d'âge déclarée de l'étudiant dans la source OPC lors de son inscription.
+          Tranche d'âge déclarée de l'étudiant dans la source OPC lors de
+          son inscription.
         data_tests:
           - not_null
 
