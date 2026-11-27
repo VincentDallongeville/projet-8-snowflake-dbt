@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: mart_analyse_opc_insee
+    description: >
+      Table d'analyse finale croisant les effectifs OPC et les populations INSEE
+      par année, territoire et classe d'âge.
+      Les effectifs OPC sont complétés à 0 en l'absence d'étudiant.
+      Les totaux sont calculés en additionnant hommes et femmes.
+      La modalité Ensemble de l'INSEE n'est pas utilisée.
+    columns:
+      - name: ANNEE
+        description: Année de référence.
+      - name: TERRITOIRE
+        description: Région française.
+      - name: CLASSE_AGE_OPC
+        description: Classe d'âge alignée sur OPC.
+      - name: EFFECTIF_HOMME_OPC
+        description: Effectif OPC masculin.
+      - name: EFFECTIF_FEMME_OPC
+        description: Effectif OPC féminin.
+      - name: TOTAL_ETUDIANTS
+        description: Total des effectifs OPC (hommes + femmes).
+      - name: POPULATION_HOMME_INSEE
+        description: Population INSEE masculine.
+      - name: POPULATION_FEMME_INSEE
+        description: Population INSEE féminine.
+      - name: POPULATION_TOTALE_INSEE
+        description: Population INSEE totale (hommes + femmes).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - ANNEE
+              - TERRITOIRE
+              - CLASSE_AGE_OPC
