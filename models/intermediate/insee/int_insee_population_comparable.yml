@@ -4,7 +4,7 @@ models:
   - name: int_insee_population_comparable
     description: >
       Population INSEE issue du modèle stg_insee_population.
-      Les régions sont selectionnées (france métropolitaine hors Corse)
+      Les régions sont selectionnées (france métropolitaine hors Corse + DROM)
       et les catégories d'ages sont filtrées.
       Les classes quinquennales de 20 à 59 ans sont conservées.
       Les classes à partir de 60 ans sont regroupées sous le
@@ -29,7 +29,7 @@ models:
 
       - name: TERRITOIRE
         description: >
-          Région métropolitaine hors Corse retenue dans le
+          Région hors Corse retenue dans le
           périmètre de comparaison avec OPC.
         data_tests:
           - not_null
@@ -48,6 +48,7 @@ models:
                   - "Pays de la Loire"
                   - "Provence-Alpes-Côte d''Azur"
                   - "Île-de-France"
+                  - "DROM"
 
       - name: SEXE
         description: >

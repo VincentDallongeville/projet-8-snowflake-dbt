@@ -1,6 +1,9 @@
 SELECT 
     ANNEE,
-    TERRITOIRE,
+     CASE 
+        WHEN TERRITOIRE = 'DOM' THEN 'DROM'
+        ELSE TERRITOIRE
+    END AS TERRITOIRE,
     SEXE,
     classe_age_opc AS CLASSE_AGE_OPC,
     SUM(POPULATION) AS POPULATION
@@ -16,12 +19,16 @@ WHERE TERRITOIRE IN ('Auvergne-Rhône-Alpes',
  'Occitanie', 
  'Pays de la Loire', 
  'Provence-Alpes-Côte d''Azur',
- 'Île-de-France' )
+ 'Île-de-France',
+ 'DOM')
 AND
     est_comparable_opc = TRUE
 GROUP BY
     ANNEE,
-    TERRITOIRE,
+    CASE 
+        WHEN TERRITOIRE = 'DOM' THEN 'DROM'
+        ELSE TERRITOIRE
+    END,
     SEXE,
     CLASSE_AGE_OPC
 ORDER BY 

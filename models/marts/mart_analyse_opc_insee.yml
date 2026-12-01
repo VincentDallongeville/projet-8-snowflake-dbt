@@ -27,7 +27,7 @@ models:
         description: Population INSEE féminine.
       - name: POPULATION_TOTALE_INSEE
         description: Population INSEE totale (hommes + femmes).
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
