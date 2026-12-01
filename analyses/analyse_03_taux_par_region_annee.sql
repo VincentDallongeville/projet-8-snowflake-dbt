@@ -1,3 +1,7 @@
+-- Analyse 03 : effectifs d'étudiants Data et taux pour 100 000 habitants,
+-- par territoire et par année.
+-- Le périmètre correspond aux 12 régions métropolitaines hors Corse, plus DROM.
+
 SELECT
     TERRITOIRE,
     ANNEE,

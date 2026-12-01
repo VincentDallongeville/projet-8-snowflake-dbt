@@ -1,3 +1,7 @@
+-- Analyse 02 : répartition des étudiants Data entre femmes et hommes,
+-- comparée à la population INSEE de référence, par année.
+-- Les parts sont calculées en pourcentage, toutes régions confondues.
+
 SELECT
     ANNEE,
     SUM(EFFECTIF_FEMME_OPC) AS EFFECTIF_FEMME_OPC,
