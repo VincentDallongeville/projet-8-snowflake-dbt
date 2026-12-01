@@ -1,6 +1,10 @@
 SELECT
     YEAR_PATH_STARTED AS ANNEE,
-    REGION AS TERRITOIRE,
+    CASE
+        WHEN REGION = 'Centre-Val de Loire'
+        THEN 'Centre-Val-de-Loire'
+        ELSE REGION
+    END AS TERRITOIRE,
     CASE
         WHEN GENDER = 'M' THEN 'Hommes'
         WHEN GENDER = 'F' THEN 'Femmes'

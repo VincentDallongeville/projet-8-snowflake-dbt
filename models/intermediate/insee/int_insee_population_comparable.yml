@@ -48,6 +48,7 @@ models:
                   - "Pays de la Loire"
                   - "Provence-Alpes-Côte d''Azur"
                   - "Île-de-France"
+                  - "DROM"
 
       - name: SEXE
         description: >
