@@ -51,6 +51,10 @@ Les données de population sont limitées aux personnes de 20 ans et plus,
 car les données OPC ne couvrent pas les classes d’âge inférieures.
 Les classes d’âge sont harmonisées par tranches de 5 ans, et les classes à partir de 60 ans sont regroupées.
 
+Les noms de territoires sont harmonisés entre les deux sources :
+- `DOM` (INSEE) devient `DROM` ;
+- `Centre-Val de Loire` devient `Centre-Val-de-Loire`.
+
 Les étudiants dont le genre n’est pas renseigné sont conservés dans les données de staging,
 mais ne sont pas inclus dans les analyses comparant les femmes et les hommes.
 Cette absence n’a pas été interprétée, car sa cause n’est pas connue.
