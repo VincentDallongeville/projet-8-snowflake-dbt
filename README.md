@@ -74,6 +74,28 @@ La table finale `mart_analyse_opc_insee` contient une ligne par année, territoi
 Elle permet de calculer les effectifs OPC, les populations INSEE et les taux pour 100 000 habitants.
 
 
+## Protection des données (RGPD)
+Dans ce projet, le jeu de données OpenClassrooms est fictif et partagé pour être évalué.
+Le projet applique tout de même le principe de minimisation :
+- l'identifiant utilisateur est conservé uniquement dans la couche `staging`, pour contrôler l'unicité ;
+- à partir de la couche `intermediate`, les données sont agrégées ;
+- la table finale `mart_analyse_opc_insee` et le CSV exporté ne contiennent aucun identifiant individuel.
+
+En situation réelle, seul le CSV issu de la table finale serait diffusé.
+Les données brutes et le staging restent dans l'entrepôt Snowflake : il s'agit donc de minimisation
+dans les livrables, et non d'une anonymisation de l'ensemble de l'entrepôt.
+
+
+## Reproduction du projet
+1. Préparer le CSV INSEE avec le script R `extraction_insee.R` du dossier `data_sources/scripts`.
+   Le classeur INSEE d'origine est dans `data_sources/data/raw` et le CSV produit dans `data_sources/data/extract`.
+   Le fichier `.here` fixe la racine des chemins utilisés par le package `here`.
+2. Récupérer le fichier `dataset.csv` fourni par OpenClassrooms. Il n'est pas publié dans ce dépôt public.
+3. Importer les deux CSV dans le schéma `RAW` de Snowflake : tables `STUDENTS_RAW` et `INSEE_POPULATION_RAW`.
+4. Configurer la connexion Snowflake dans dbt.
+5. Lancer `dbt deps`, puis `dbt build`.
+
+
 ## Analyses réalisées
 Trois analyses ont été réalisées :
 
@@ -123,5 +145,5 @@ car Snowflake n’accepte pas les fichiers XLSX pour l’importation directe.
 
 ## Livrables
 - Un pipeline dbt documenté et reproductible.
-- Un fichier CSV issu de la table d’analyse finale.
+- Un fichier CSV, `P08_donnees_analyse_opc_insee.csv`, obtenu à partir de la table finale `mart_analyse_opc_insee` (468 lignes, 3 401 débuts de parcours au total).
 - Un support de présentation synthétisant la méthodologie, les indicateurs choisis et les analyses réalisées.
